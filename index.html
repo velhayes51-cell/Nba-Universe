@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NBA Universe</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    button, input {
+      padding: 10px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🏀 NBA Universe</h1>
+
+<input type="text" id="search" placeholder="Search player...">
+<button onclick="searchPlayer()">Search</button>
+
+<div id="player"></div>
+
+<hr>
+
+<h2>🐐 GOAT Debate</h2>
+<button onclick="vote('MJ')">Michael Jordan</button>
+<button onclick="vote('LeBron')">LeBron James</button>
+
+<p id="results"></p>
+
+<hr>
+
+<h2>📊 Draft Tracker</h2>
+<p>2025 Draft Coming Soon...</p>
+
+<script>
+let votes = { MJ: 0, LeBron: 0 };
+
+function searchPlayer() {
+  let name = document.getElementById("search").value;
+
+  let data = {
+    "LeBron James": { points: 27000, assists: 7000, rebounds: 7500 },
+    "Michael Jordan": { points: 32292, assists: 5633, rebounds: 6672 }
+  };
+
+  let player = data[name];
+
+  if (player) {
+    document.getElementById("player").innerHTML =
+      `<h2>${name}</h2>
+       <p>Points: ${player.points}</p>
+       <p>Assists: ${player.assists}</p>
+       <p>Rebounds: ${player.rebounds}</p>`;
+  } else {
+    document.getElementById("player").innerHTML = `<p>Player not found</p>`;
+  }
+}
+
+function vote(player) {
+  votes[player]++;
+  document.getElementById("results").innerText =
+    `MJ: ${votes.MJ} | LeBron: ${votes.LeBron}`;
+}
+</script>
+
+</body>
+</html>
